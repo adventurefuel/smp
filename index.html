@@ -191,7 +191,11 @@
     .social-links svg { width: 18px; height: 18px; }
 
     .subhead { margin: 54px 0 20px; font-size: clamp(1.4rem, 4.5vw, 2rem); }
-    .video-grid { display: grid; gap: 16px; }
+    .work-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); justify-content: start; }
+    .work-item { margin: 0; }
+    .work-item video, .work-item img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #111; border: 1px solid var(--light-gray); }
+    .work-item img { aspect-ratio: 3 / 4; object-fit: cover; }
+    .work-item figcaption { margin-top: 8px; font-size: .84rem; font-weight: 600; color: #6a5436; }
     .placeholder {
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
       border: 2px dashed #c4a35f; background: #fbf6ea; color: #7a5d1c; border-radius: var(--radius); padding: 20px;
@@ -335,7 +339,6 @@
       #hdrCallIcon { display: none; }
       .hdr-call { display: inline-flex; }
       .result-grid { grid-template-columns: repeat(3, 1fr); }
-      .video-grid { grid-template-columns: 1fr 1fr; }
       .review-grid { grid-template-columns: repeat(3, 1fr); }
       .steps { grid-template-columns: repeat(3, 1fr); }
       .steps li { padding: 78px 22px 26px; }
@@ -533,11 +536,21 @@
           </div>
         </div>
 
-        <!-- VIDEO: swap each placeholder for a real process/results clip (embed or MP4) -->
-        <h3 class="subhead" id="videos">Watch The Work</h3>
-        <div class="video-grid">
-          <div class="placeholder video-slot" data-placeholder="video-1">[VIDEO 1 — process clip]<small>Drop in a real video embed or MP4 here</small></div>
-          <div class="placeholder video-slot" data-placeholder="video-2">[VIDEO 2 — results clip]<small>Drop in a real video embed or MP4 here</small></div>
+        <!-- SEE THE WORK: video + finished photo. Before = IMG_1666, After = IMG_1678. -->
+        <h3 class="subhead" id="videos">See The Work</h3>
+        <div class="work-grid">
+          <figure class="work-item">
+            <video controls playsinline preload="metadata" poster="assets/see-the-work-poster.jpg" width="720" height="1280" aria-label="Before: hairline design on a Swurl Kurl Studios client">
+              <source src="assets/see-the-work.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Before</figcaption>
+          </figure>
+          <figure class="work-item">
+            <video controls playsinline preload="metadata" poster="assets/see-the-work-angles-poster.jpg" width="720" height="1280" aria-label="After: the finished hairline from every angle">
+              <source src="assets/see-the-work-angles.mp4" type="video/mp4" />
+            </video>
+            <figcaption>After</figcaption>
+          </figure>
         </div>
 
         <!-- REVIEWS: real quotes only. Add them in assets/site.js (SITE.reviews); the placeholders disappear when you do. -->
