@@ -63,9 +63,11 @@
   function track(kind) {
     try {
       var training = kind === "training";
-      if (kind === "call" || kind === "directions") {
-        if (w.fbq && pixelId && kind === "call") w.fbq("track", "Contact");
-        if (w.gtag && gId) w.gtag("event", kind === "call" ? "click_to_call" : "get_directions");
+      if (kind === "call" || kind === "directions" || kind === "dm" || kind === "social") {
+        if (w.fbq && pixelId && (kind === "call" || kind === "dm")) w.fbq("track", "Contact");
+        if (w.gtag && gId) {
+          w.gtag("event", { call: "click_to_call", directions: "get_directions", dm: "dm_click", social: "social_click" }[kind]);
+        }
         return;
       }
       if (w.fbq && pixelId) {
@@ -83,6 +85,11 @@
     var sec = d.getElementById("reviews");
     var list = d.getElementById("reviewsList");
     if (sec && list && SITE.reviews && SITE.reviews.length) {
+      // Real reviews replace the "[REVIEW 1 ...]" placeholder slots.
+      var real = SITE.reviews.filter(function (r) { return r && r.quote && r.name; });
+      if (real.length) {
+        Array.prototype.slice.call(list.querySelectorAll(".placeholder")).forEach(function (p) { p.parentNode.removeChild(p); });
+      }
       SITE.reviews.slice(0, 6).forEach(function (r) {
         if (!r || !r.quote || !r.name) return;
         var card = el("figure", "review-card");
